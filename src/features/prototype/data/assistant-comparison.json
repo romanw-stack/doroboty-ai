@@ -1,0 +1,294 @@
+{
+  "_source": "AIPH 3 DoRoboty.ai case data, June 2026: publications.csv pub-003857 and six applications.csv rows (writing assistant used, match_score >= 75, interviewed). Candidate display names and the employer persona are invented for the prototype; the CSV contains identifiers only.",
+  "companies": [
+    {
+      "id": "10000000-0000-4000-8000-000000000101",
+      "slug": "atlas-digital",
+      "name": "Atlas Digital",
+      "summary": "Firma z branży finansowej rozwijająca zastosowania AI w planowaniu dostaw.",
+      "description": "Firma z case'u DoRoboty.ai (Atlas Digital 1472, finanse). W prototypie służy scenariuszowi porównania odpowiedzi kandydatów z wersją asystenta pisania.",
+      "websiteUrl": "https://example.com/atlas-digital",
+      "location": "Wrocław",
+      "sizeLabel": "brak danych w case"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "20000000-0000-4000-8000-000000000101",
+      "slug": "ai-planowanie-dostaw",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "title": "Specjalista/ka AI · planowanie dostaw",
+      "summary": "Z lokalnym zespołem zmienisz jeden krok pracy w planowaniu dostaw i sprawdzisz, czy ludzie z niego korzystają.",
+      "description": "Szukamy osoby do pracy z AI. Chcemy rozwijać zastosowania w obszarze: planowanie dostaw.\n\n### Pierwszy projekt\n\nPierwszy projekt dotyczy obszaru: planowanie dostaw. Z lokalnym zespołem zmienisz jeden krok pracy i sprawdzisz użycie. Odpowiadasz za zmianę jednego procesu, pracę z użytkownikami i sprawdzenie, czy używają rozwiązania. Możesz zmieniać pracę lokalnego zespołu. Przebudowa pracy innych działów wymaga osobnego uzgodnienia. Zespół ma osobę odpowiedzialną za operacje i inżyniera. Na razie nie powstaje osobny dział AI.\n\n### Kogo szukamy\n\nPotrzebujemy osoby, która potrafi rozmawiać o swojej dotychczasowej pracy, współpracować z innymi i wyjaśnić decyzje. Nie oczekujemy znajomości wszystkich narzędzi z rynku. Ważne jest rozsądne dobieranie sposobu pracy do problemu. Na rozmowie możemy wrócić do jednego z opisanych projektów. Materiały klientów mogą pozostać prywatne; opisz wtedy, jaki zakres można omówić. Zależy nam na współpracy i odpowiedzialności za uzgodnione zadania, nie na samej liczbie kursów lub nazw narzędzi w profilu.",
+      "category": "apply",
+      "function": "operations",
+      "remoteStatus": "hybrid",
+      "locations": ["Wrocław"],
+      "coordinates": {
+        "latitude": 51.1079,
+        "longitude": 17.0385
+      },
+      "seniority": "mid",
+      "contract": "employment",
+      "salaryMin": 16500,
+      "salaryMax": 20500,
+      "salaryCurrency": "PLN",
+      "salaryPeriod": "month",
+      "salaryKind": "gross",
+      "publicationStatus": "expired",
+      "publishedAt": "2026-06-27T02:00:00.000Z",
+      "expiryAt": "2026-07-27T02:00:00.000Z",
+      "verificationStatus": "unverified"
+    }
+  ],
+  "people": [
+    {
+      "id": "employer-atlas",
+      "role": "employer",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "name": "Ewa Malinowska",
+      "headline": "Rekruterka · Atlas Digital",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "",
+      "exampleScore": 0,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-1",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Joanna Wierzbicka",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 77,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-2",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Paweł Sroka",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Przygotowałem opis możliwych zastosowań i prezentację dla zespołu. Wdrożenie prowadziła inna osoba. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 92,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-3",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Monika Rudnicka",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Wprowadziłem zmianę w pracy zespołu i sprawdzałem, jak ludzie z niej korzystają. Wybór modelu należał do inżyniera. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 81,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-4",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Kamil Lis",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 82,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-5",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Agata Mazur",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 75,
+      "exampleSummary": ""
+    },
+    {
+      "id": "candidate-atlas-6",
+      "role": "candidate",
+      "scenarioOnly": true,
+      "name": "Tomasz Kruk",
+      "headline": "Kandydat/ka · scenariusz Atlas Digital",
+      "bio": "",
+      "location": "Polska",
+      "cv": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Zmieniłem konkretny krok procesu z właścicielem operacji. Sprawdziliśmy czas pracy przed zmianą i po niej. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "exampleScore": 83,
+      "exampleSummary": ""
+    }
+  ],
+  "applications": [
+    {
+      "id": "application-app-035822",
+      "candidateId": "candidate-atlas-1",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Joanna Wierzbicka",
+      "cv": "Przykład mojej pracy dotyczy obszaru: planowanie dostaw. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: planowanie dostaw. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: planowanie dostaw. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 77,
+      "summary": "Wynik dopasowania 77,34 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T10:05:00.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-035822"
+    },
+    {
+      "id": "application-app-038880",
+      "candidateId": "candidate-atlas-2",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Paweł Sroka",
+      "cv": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Przygotowałem opis możliwych zastosowań i prezentację dla zespołu. Wdrożenie prowadziła inna osoba. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "Łączę praktyczną znajomość rozwiązań AI z pracą zespołową i orientacją na wynik w obszarze: kontrola dokumentacji. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: kontrola dokumentacji. Przygotowałem opis możliwych zastosowań i prezentację dla zespołu. Wdrożenie prowadziła inna osoba. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 92,
+      "summary": "Wynik dopasowania 92,42 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T04:05:24.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-038880"
+    },
+    {
+      "id": "application-app-036019",
+      "candidateId": "candidate-atlas-3",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Monika Rudnicka",
+      "cv": "Przykład mojej pracy dotyczy obszaru: kontrola dokumentacji. Wprowadziłem zmianę w pracy zespołu i sprawdzałem, jak ludzie z niej korzystają. Wybór modelu należał do inżyniera. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: kontrola dokumentacji. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Wprowadziłem zmianę w pracy zespołu i sprawdzałem, jak ludzie z niej korzystają. Wybór modelu należał do inżyniera.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: kontrola dokumentacji. Wprowadziłem zmianę w pracy zespołu i sprawdzałem, jak ludzie z niej korzystają. Wybór modelu należał do inżyniera. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 81,
+      "summary": "Wynik dopasowania 81,22 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T19:56:45.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-036019"
+    },
+    {
+      "id": "application-app-035290",
+      "candidateId": "candidate-atlas-4",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Kamil Lis",
+      "cv": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Najpierw sprawdziliśmy mały fragment zadania. Dopiero później zdecydowaliśmy, co rozwijać. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "W dotychczasowych projektach rozwijałem umiejętności potrzebne do wdrożeń AI, w tym w obszarze: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 82,
+      "summary": "Wynik dopasowania 82,16 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T08:37:05.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-035290"
+    },
+    {
+      "id": "application-app-035575",
+      "candidateId": "candidate-atlas-5",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Agata Mazur",
+      "cv": "Przykład mojej pracy dotyczy obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Pracowaliśmy w kilkuosobowym zespole, równolegle z bieżącymi zadaniami operacyjnymi. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: obsługa zgłoszeń. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: obsługa zgłoszeń. Odpowiadałem za przejście od prototypu do codziennej pracy. Zbieraliśmy dane o adopcji i poprawialiśmy instrukcje. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 75,
+      "summary": "Wynik dopasowania 75,2 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T16:18:54.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-035575"
+    },
+    {
+      "id": "application-app-037420",
+      "candidateId": "candidate-atlas-6",
+      "jobId": "20000000-0000-4000-8000-000000000101",
+      "companyId": "10000000-0000-4000-8000-000000000101",
+      "jobTitle": "Specjalista/ka AI · planowanie dostaw",
+      "candidateName": "Tomasz Kruk",
+      "cv": "Przykład mojej pracy dotyczy obszaru: katalog produktów. Zmieniłem konkretny krok procesu z właścicielem operacji. Sprawdziliśmy czas pracy przed zmianą i po niej. Projekt miał ograniczony zakres i trwał kilka iteracji. Część początkowych pomysłów odłożyliśmy. Mogę wyjaśnić swój zakres oraz pracę pozostałych osób. Nie wszystkie materiały można opublikować.",
+      "answer": "Moje doświadczenie w projektach AI odpowiada zadaniom opisanym w ogłoszeniu dla obszaru: katalog produktów. Uczestniczyłem w przygotowaniu i doskonaleniu rozwiązania, uwzględniając potrzeby użytkowników oraz ograniczenia danych. Potrafię współpracować z osobami technicznymi i biznesowymi, porządkować zadania i omawiać kolejne kroki. Znam znaczenie sprawdzania efektów i odpowiedzialności za uzgodniony zakres. Chętnie przedstawię konkretny przykład oraz sposób pracy zespołu. Interesuje mnie możliwość dalszego rozwoju i pracy przy wdrożeniu odpowiadającym rzeczywistym potrzebom organizacji. Warunki rozpoczęcia współpracy oraz dostępność materiałów projektowych chciałbym uzgodnić podczas rozmowy. Zmieniłem konkretny krok procesu z właścicielem operacji. Sprawdziliśmy czas pracy przed zmianą i po niej.",
+      "sourceNotes": "",
+      "generatedAnswer": "",
+      "assistant": {
+        "originalAnswer": "Chodzi o projekt z obszaru: katalog produktów. Zmieniłem konkretny krok procesu z właścicielem operacji. Sprawdziliśmy czas pracy przed zmianą i po niej. Mogę omówić przykład i rolę pozostałych osób. Chcę znać pierwszy projekt oraz dostęp do danych. Zakres wdrożenia był szerszy niż moja praca. Materiały i termin rozpoczęcia musimy uzgodnić.",
+        "version": "dr-write-1"
+      },
+      "score": 83,
+      "summary": "Wynik dopasowania 83,0 z danych case'u (dr-match-1). Ocena tekstów, nie prawdopodobieństwo zatrudnienia.",
+      "stage": "submitted",
+      "events": [
+        {
+          "stage": "submitted",
+          "at": "2026-06-28T20:28:33.000Z",
+          "note": ""
+        }
+      ],
+      "_caseApplicationId": "app-037420"
+    }
+  ]
+}

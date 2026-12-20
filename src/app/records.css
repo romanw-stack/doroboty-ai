@@ -337,3 +337,106 @@
   border-radius: 10px;
   background: var(--gui-canvas);
 }
+
+/* Employer answer versions (P6): candidate's own text beside the writing-assistant version. */
+.answer-assistant-fact {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--pp-fact);
+  color: var(--pp-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.record-reading .answer-assistant-fact {
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.answer-view-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.answer-view-switch .pp-category-tab {
+  justify-content: center;
+  text-align: center;
+}
+.answer-view-switch .pp-category-tab:focus-visible {
+  outline: 2px solid var(--pp-ink);
+  outline-offset: 3px;
+}
+.record-reading .answer-view-caption {
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.answer-sentences {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.answer-sentences li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 12px;
+  border-left: 3px solid transparent;
+  overflow-wrap: anywhere;
+}
+.answer-sentence-removed {
+  border-left-color: var(--pp-ink) !important;
+  border-radius: 0 var(--pp-radius-small) var(--pp-radius-small) 0;
+  background: var(--pp-fact);
+}
+.answer-sentence-added {
+  color: var(--pp-muted);
+  border-left-color: var(--pp-line) !important;
+}
+.answer-sentence-tag {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  color: var(--pp-ink);
+}
+.answer-sentence-added .answer-sentence-tag {
+  color: var(--pp-muted);
+}
+.answer-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.answer-compare h4 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.answer-sent-muted {
+  color: var(--pp-muted);
+}
+.record-reading .answer-hint {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pp-line);
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .answer-view-switch,
+  .answer-compare {
+    grid-template-columns: 1fr;
+  }
+  .answer-view-switch {
+    gap: 8px;
+  }
+  .answer-view-switch .pp-category-tab {
+    min-height: 48px;
+  }
+}

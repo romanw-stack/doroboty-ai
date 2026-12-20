@@ -33,7 +33,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(initialState().applications.length);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();
@@ -137,5 +137,17 @@ describe("coherent browser scenario", () => {
     expect(() =>
       transition(state, { type: "publish", job: { ...updated, salaryMin: 500, salaryMax: 1 } }),
     ).toThrow();
+  });
+  it("seeds the assistant comparison scenario without offering its candidates as personas", () => {
+    const s = initialState();
+    const seeded = s.applications.filter((x) => x.assistant);
+    expect(seeded).toHaveLength(6);
+    for (const application of seeded) {
+      expect(application.assistant!.originalAnswer).not.toBe(application.answer);
+      expect(application.stage).toBe("submitted");
+      expect(s.people.find((x) => x.id === application.candidateId)?.scenarioOnly).toBe(true);
+    }
+    expect(s.applications[0].id).toBe("application-example");
+    expect(stateSchema.parse(JSON.parse(JSON.stringify(s)))).toEqual(s);
   });
 });

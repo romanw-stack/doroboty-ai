@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import assistantComparison from "./data/assistant-comparison.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -72,6 +73,8 @@ const personSchema = profileSchema.extend({
   cv: text,
   exampleScore: z.number().int().min(0).max(100),
   exampleSummary: text,
+  /** Scenario-only candidates exist to own seeded applications and are not offered as personas. */
+  scenarioOnly: z.boolean().optional(),
 });
 export const stages = [
   "submitted",
@@ -115,6 +118,11 @@ const applicationSchema = z.object({
   answer: text.min(MIN_APPLICATION_ANSWER_LENGTH),
   sourceNotes: text,
   generatedAnswer: text,
+  /**
+   * Simulated writing-assistant record: the candidate's own text before the assistant rewrote it.
+   * `answer` stays the version that was actually sent. Only seeded case data carries this field.
+   */
+  assistant: z.object({ originalAnswer: text.min(1), version: shortText }).optional(),
   score: z.number().int().min(0).max(100),
   summary: text,
   stage: z.enum(stages),
@@ -216,18 +224,20 @@ export type Action =
   | { type: "company"; name: string; description: string };
 
 export function initialState(): State {
+  const scenario = assistantComparison;
   const state = stateSchema.parse({
     version: 1,
     activePersonId: null,
-    ...marketplace,
-    people,
-    applications: [],
+    companies: [...marketplace.companies, ...scenario.companies],
+    jobs: [...marketplace.jobs, ...scenario.jobs],
+    people: [...people, ...scenario.people],
+    applications: scenario.applications,
     saved: [],
     drafts: [],
   });
   const bob = state.people.find((x) => x.id === "candidate-marek")!;
   const job = state.jobs[0];
-  state.applications.push({
+  state.applications.unshift({
     id: "application-example",
     candidateId: bob.id,
     jobId: job.id,

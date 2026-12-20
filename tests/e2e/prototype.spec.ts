@@ -995,3 +995,52 @@ test("candidate snapshot supports custom CV and long content at desktop and mobi
     record.answer,
   );
 });
+
+test("recruiter compares the candidate's own answer with the assistant version and records a decision", async ({
+  page,
+}) => {
+  await page.goto("/#/auth/sign-in");
+  await expect(page.getByRole("button", { name: "Wejdź jako Paweł Sroka" })).toHaveCount(0);
+  await choose(page, "Ewa Malinowska");
+  await page.goto("/#/app/kandydaci");
+  await expect(page.getByText("Poprawione przez asystenta pisania", { exact: true })).toHaveCount(
+    6,
+  );
+  await page.getByRole("link", { name: "Paweł Sroka", exact: true }).click();
+  const panel = page.getByRole("tabpanel", { name: "Odpowiedź", exact: true });
+  const sent = panel.getByRole("button", { name: "Wysłana wersja", exact: true });
+  const own = panel.getByRole("button", { name: "Co napisał kandydat", exact: true });
+  await expect(sent).toHaveAttribute("aria-pressed", "true");
+  await expect(panel).toContainText("zostało 0 z 7 zdań kandydata");
+  await expect(panel).not.toContainText("Wdrożenie prowadziła inna osoba.");
+  await own.focus();
+  await page.keyboard.press("Enter");
+  await expect(own).toHaveAttribute("aria-pressed", "true");
+  await expect(panel).toContainText("Wdrożenie prowadziła inna osoba.");
+  await panel.getByRole("button", { name: "Porównanie", exact: true }).click();
+  await expect(panel.getByRole("heading", { name: "Napisał kandydat" })).toBeVisible();
+  await expect(panel.getByRole("heading", { name: "Wysłana wersja" })).toBeVisible();
+  const note = page.getByLabel("Notatka rekrutacyjna (widoczna pracodawcy)");
+  await note.fill("Dopytać, kto prowadził wdrożenie.");
+  await page.getByRole("button", { name: "W przeglądzie", exact: true }).click();
+  await expect(page.locator(".record-stage")).toBeFocused();
+  await expect(page.locator(".process-timeline")).toContainText(
+    "Dopytać, kto prowadził wdrożenie.",
+  );
+  const accessibility = await new AxeBuilder({ page }).include(".recruiting-record").analyze();
+  expect(accessibility.violations).toEqual([]);
+
+  await page.goto("/#/app/kandydaci");
+  await page.getByRole("link", { name: "Tomasz Kruk", exact: true }).click();
+  await page.getByRole("button", { name: "Porównanie", exact: true }).click();
+  await expect(page.getByText("Usunięte przez asystenta", { exact: true })).toHaveCount(5);
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+  await page.goto("/#/app/settings");
+  await page.getByLabel("Grupa A: tylko wysłana wersja").check();
+  await page.goto("/#/app/kandydaci");
+  await page.getByRole("link", { name: "Paweł Sroka", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Co napisał kandydat" })).toHaveCount(0);
+  await expect(page.getByText("Przesłana aplikacja", { exact: true })).toBeVisible();
+});

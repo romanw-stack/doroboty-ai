@@ -4,6 +4,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { usePrototype } from "./store";
 import { serializeState, MAX_IMPORT_BYTES } from "./storage";
 import { PageTitle } from "./shell";
+import { setAnswerComparisonEnabled, useAnswerComparisonEnabled } from "./test-variant";
 
 export function downloadText(name: string, text: string, type = "application/json") {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -93,6 +94,7 @@ export function SettingsPage() {
         )}
         {message && <p role="status">{message}</p>}
       </section>
+      <ComparisonVariant />
       <section className="prototype-panel prototype-form mt-6">
         <h2>O prototypie</h2>
         <p>
@@ -112,6 +114,39 @@ export function SettingsPage() {
         onConfirm={confirm}
       />
     </>
+  );
+}
+function ComparisonVariant() {
+  const enabled = useAnswerComparisonEnabled();
+  return (
+    <section className="prototype-panel prototype-form mt-6">
+      <h2>Test: oryginał kandydata</h2>
+      <p>
+        Dla odpowiedzi poprawionych przez asystenta pisania pracodawca może zobaczyć, co kandydat
+        napisał sam. Do testu z dwiema grupami ustaw wariant w przeglądarce osoby testującej.
+      </p>
+      <fieldset className="grid gap-3">
+        <legend className="sr-only">Wariant widoku zgłoszenia</legend>
+        <label className="flex items-start gap-3">
+          <input
+            type="radio"
+            name="answer-comparison"
+            checked={enabled}
+            onChange={() => setAnswerComparisonEnabled(true)}
+          />
+          <span>Grupa B: przełącznik „Co napisał kandydat” i porównanie (domyślnie)</span>
+        </label>
+        <label className="flex items-start gap-3">
+          <input
+            type="radio"
+            name="answer-comparison"
+            checked={!enabled}
+            onChange={() => setAnswerComparisonEnabled(false)}
+          />
+          <span>Grupa A: tylko wysłana wersja</span>
+        </label>
+      </fieldset>
+    </section>
   );
 }
 export function PrivacyPage() {

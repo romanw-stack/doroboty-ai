@@ -3,7 +3,9 @@ import { BackLink } from "@/components/back-link";
 import { ProcessTimeline } from "@/components/process-timeline";
 import { RecordSheet } from "@/components/record-sheet";
 import { CvAttachment } from "./cv-attachment";
+import { AnswerVersions } from "./answer-versions";
 import { MatchScore } from "./match-score";
+import { useAnswerComparisonEnabled } from "./test-variant";
 import { stageLabels, type Application, type Stage } from "./model";
 
 type RecordEvent = { stage: Stage; at: string; note?: string };
@@ -24,7 +26,15 @@ export function ApplicationRecord({
 }: {
   application: Pick<
     Application,
-    "candidateId" | "candidateName" | "jobTitle" | "stage" | "answer" | "cv" | "score" | "summary"
+    | "candidateId"
+    | "candidateName"
+    | "jobTitle"
+    | "stage"
+    | "answer"
+    | "cv"
+    | "score"
+    | "summary"
+    | "assistant"
   >;
   companyName: string;
   audience: "candidate" | "employer";
@@ -37,6 +47,9 @@ export function ApplicationRecord({
   const title = candidate ? application.jobTitle : application.candidateName;
   const context = candidate ? application.candidateName : application.jobTitle;
   const submitted = history[0];
+  const comparisonEnabled = useAnswerComparisonEnabled();
+  const original =
+    !candidate && comparisonEnabled ? application.assistant?.originalAnswer : undefined;
   return (
     <article className="recruiting-record">
       <header className="recruiting-header">
@@ -71,7 +84,9 @@ export function ApplicationRecord({
             {
               value: "answer",
               label: "Odpowiedź",
-              content: (
+              content: original ? (
+                <AnswerVersions answer={application.answer} originalAnswer={original} />
+              ) : (
                 <>
                   <h3>Przesłana aplikacja</h3>
                   <p>{application.answer}</p>
