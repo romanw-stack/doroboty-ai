@@ -5,7 +5,7 @@ Owner: Roman Witalis. Audience: Roman and a few invited people. Budget: 0 PLN (V
 ## Current deployment
 
 - Address: https://doroboty-ai-livid.vercel.app
-- Deployed commit: 1de86956032305ebb9065ee6b85545642b4b8637 (branch p6-oryginal-kandydata), 2026-12-22
+- Deployed commit: bbb34df9d8ced2986f3e1c246a26c1804067e668 (branch p6-oryginal-kandydata), 2026-12-22
 - Vercel project: doroboty-ai, Hobby plan, account romanwitalis-2437
 
 Share only this address. The addresses of single deployments ask for a Vercel login.
@@ -22,7 +22,7 @@ Publish one committed version that has a current docs/production-readiness.html.
 4. Record the commit and the address under Current deployment.
 5. Do the smoke check below, then send the link.
 
-The first deployment was built with Node.js 26.x although the project is set to 24.x, most likely because `engines` in package.json allows `>=24 <27`. The JavaScript file it produced is identical to the local Node.js 24 build.
+Keep `engines.node` in package.json at `24.x`: Vercel uses it instead of the Node.js version in the project settings.
 
 ## Smoke check (Roman, about 5 minutes, private browser window)
 
