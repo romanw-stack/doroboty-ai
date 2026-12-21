@@ -28,7 +28,9 @@ for (const [name, filename] of [
   }) => {
     const external: string[] = [];
     page.on("request", (request) => {
-      if (!request.url().startsWith("http://127.0.0.1:3106")) external.push(request.url());
+      // Full Chrome renders PDFs with its own internal pages; those are not app requests.
+      if (!/^(http:\/\/127\.0\.0\.1:3106|chrome(-extension)?:)/.test(request.url()))
+        external.push(request.url());
     });
     await choose(page, name);
     await page.goto("/#/app/profil");
@@ -1043,4 +1045,37 @@ test("recruiter compares the candidate's own answer with the assistant version a
   await page.getByRole("link", { name: "Paweł Sroka", exact: true }).click();
   await expect(page.getByRole("button", { name: "Co napisał kandydat" })).toHaveCount(0);
   await expect(page.getByText("Przesłana aplikacja", { exact: true })).toBeVisible();
+});
+
+for (const width of [1280, 375])
+  test(`every entry point says this is a prototype with fictional data at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const route of ["/", "/#/oferty", "/#/oferty/ai-product-manager", "/#/firmy/brightlabs"]) {
+      await page.goto(route);
+      await expect(page.getByText("Firmy, oferty i kandydaci są fikcyjni.")).toBeInViewport();
+    }
+  });
+
+test("a broken screen explains the problem and keeps saved data until confirmed", async ({
+  page,
+}) => {
+  await choose(page, "Anna Kowalska");
+  const saved = await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY);
+  await page.evaluate(() => {
+    Intl.DateTimeFormat = function () {
+      throw new Error("test failure");
+    } as unknown as typeof Intl.DateTimeFormat;
+  });
+  await page.goto("/#/oferty/ai-product-manager");
+  await expect(page.getByRole("heading", { name: "Coś się zepsuło" })).toBeVisible();
+  const downloaded = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Pobierz moje dane" }).click();
+  expect(await readFile((await (await downloaded).path())!, "utf8")).toBe(saved);
+  await page.getByRole("button", { name: "Usuń moje zmiany i zacznij od nowa" }).click();
+  expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBe(saved);
+  await page.getByRole("button", { name: "Potwierdź usunięcie moich zmian" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Praca dla ludzi");
+  expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBeNull();
 });

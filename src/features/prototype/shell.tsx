@@ -122,6 +122,10 @@ export function Shell() {
       >
         Przejdź do treści
       </a>
+      <p className="demo-notice">
+        <strong>Prototyp szkoleniowy.</strong> Firmy, oferty i kandydaci są fikcyjni. Nie wpisuj
+        prawdziwych danych. <Link to="/polityka-prywatnosci">Prywatność i kontakt</Link>
+      </p>
       {workspace ? (
         <div className="app-frame">
           <div className="mobile-header">
