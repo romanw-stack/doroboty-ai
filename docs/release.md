@@ -2,17 +2,27 @@
 
 Owner: Roman Witalis. Audience: Roman and a few invited people. Budget: 0 PLN (Vercel Hobby plan). The site is static: no database, keys or environment variables.
 
+## Current deployment
+
+- Address: https://doroboty-ai-livid.vercel.app
+- Deployed commit: 1de86956032305ebb9065ee6b85545642b4b8637 (branch p6-oryginal-kandydata), 2026-12-22
+- Vercel project: doroboty-ai, Hobby plan, account romanwitalis-2437
+
+Share only this address. The addresses of single deployments ask for a Vercel login.
+
 ## What to publish
 
-Publish one committed version that has a current docs/production-readiness.html. Vercel publishes the production branch, which is main unless changed. The P6 work is on p6-oryginal-kandydata, so merge it into main of this fork first, or select that branch as the production branch in the project settings.
+Publish one committed version that has a current docs/production-readiness.html. We deploy from the local project folder with the Vercel CLI. The Vercel project is not connected to the GitHub repository, so a push does not publish anything. The CLI uploads the files in the folder, including uncommitted changes, so deploy only when `git status` is clean. The P6 work is on p6-oryginal-kandydata; main is not used for publishing.
 
 ## Steps
 
 1. Run `npm ci` and `npm run check` with Node.js 24.
 2. Commit and push the checked version.
-3. In Vercel, import the GitHub repository. Framework: Vite. Build command: `npm run build`. Output directory: `dist`. Node.js: 24.x. Add no environment variables.
-4. Record the commit and the deployment address.
+3. From the project folder, run `npx vercel deploy --prod`. If the CLI asks for it, sign in with `npx vercel login`. Project settings: framework Vite, build command `npm run build`, output directory `dist`, Node.js 24.x, no environment variables, no Git connection.
+4. Record the commit and the address under Current deployment.
 5. Do the smoke check below, then send the link.
+
+The first deployment was built with Node.js 26.x although the project is set to 24.x, most likely because `engines` in package.json allows `>=24 <27`. The JavaScript file it produced is identical to the local Node.js 24 build.
 
 ## Smoke check (Roman, about 5 minutes, private browser window)
 
@@ -27,9 +37,9 @@ Roll back if any step fails or a screen stays blank.
 
 ## Roll back
 
-- From the second release: Vercel project, Production Deployment, Instant Rollback, previous deployment. On the Hobby plan only the immediately previous deployment is available. New pushes do not go live until you undo the rollback: select Manage on the production deployment and promote the fixed one.
+- From the second release: Vercel project, Production Deployment, Instant Rollback, previous deployment. On the Hobby plan only the immediately previous deployment is available. After a rollback, a new production deployment may not go live by itself: select Manage on the production deployment and promote the fixed one.
 - On the first release there is nothing to roll back to. Do not send the link, or remove the deployment, and fix the problem.
-- In Git: revert the faulty commit and push. The last version before these release fixes is 79b395d.
+- In Git: revert the faulty commit, push, and deploy again from the folder. The last version before these release fixes is 79b395d.
 - Visitors' changes are in their own browsers. A rollback does not touch them; both versions use data version 1.
 
 ## When something breaks
