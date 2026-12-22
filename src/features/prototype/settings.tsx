@@ -155,6 +155,14 @@ export function PrivacyPage() {
           scenariusz, w tym notatki.
         </p>
         <p>
+          Opublikowana wersja zapisuje w PostHogu (serwery w UE) wejścia na publiczne strony i
+          kliknięcia na nich: adres strony, treść klikniętego elementu, godzinę oraz podstawowe dane
+          o przeglądarce i przybliżonej lokalizacji. PostHog zapisuje w tej przeglądarce losowy
+          identyfikator. Nie wysyłamy tekstu z pól i wyszukiwarki ani zdarzeń z wyboru osoby,
+          formularza aplikowania i paneli kandydata, pracodawcy oraz case study. Nie nagrywamy
+          sesji.
+        </p>
+        <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane
           witryny w przeglądarce. Hosting może prowadzić własne logi dostępu.
         </p>

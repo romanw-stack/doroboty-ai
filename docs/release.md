@@ -1,6 +1,6 @@
 # Publishing the prototype (Vercel)
 
-Owner: Roman Witalis. Audience: Roman and a few invited people. Budget: 0 PLN (Vercel Hobby plan). The site is static: no database, keys or environment variables.
+Owner: Roman Witalis. Audience: Roman and a few invited people. Budget: 0 PLN (Vercel Hobby plan). The site is static: no database or secret keys. PostHog (EU, project doroboty-ai) records public page views and clicks.
 
 ## Current deployment
 
@@ -18,7 +18,7 @@ Publish one committed version that has a current docs/production-readiness.html.
 
 1. Run `npm ci` and `npm run check` with Node.js 24.
 2. Commit and push the checked version.
-3. From the project folder, run `npx vercel deploy --prod`. If the CLI asks for it, sign in with `npx vercel login`. Project settings: framework Vite, build command `npm run build`, output directory `dist`, Node.js 24.x, no environment variables, no Git connection.
+3. From the project folder, run `npx vercel deploy --prod`. If the CLI asks for it, sign in with `npx vercel login`. Project settings: framework Vite, build command `npm run build`, output directory `dist`, Node.js 24.x, no Git connection. The Production environment needs `VITE_POSTHOG_PROJECT_TOKEN` (public project token) and `VITE_POSTHOG_HOST` (`https://eu.i.posthog.com`). They are read during the build, so redeploy after changing them. Do not set them locally: tests require a build without external requests.
 4. Record the commit and the address under Current deployment.
 5. Do the smoke check below, then send the link.
 
@@ -31,7 +31,8 @@ Keep `engines.node` in package.json at `24.x`: Vercel uses it instead of the Nod
 3. As Karolina Wiśniewska, open Kandydaci. Anna's application is there; move it to W przeglądzie.
 4. As Ewa Malinowska, open any candidate and select Porównanie. Both answer versions are shown.
 5. Open a CV PDF, then refresh the page. Nothing disappears.
-6. Repeat step 1 on a phone.
+6. Without an ad blocker, open the home page and select Zobacz oferty. PostHog, Activity, Live shows a Pageview and an Autocapture event from the production address.
+7. Repeat step 1 on a phone.
 
 Roll back if any step fails or a screen stays blank.
 
