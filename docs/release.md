@@ -5,7 +5,7 @@ Owner: Roman Witalis. Audience: Roman and a few invited people. Budget: 0 PLN (V
 ## Current deployment
 
 - Address: https://doroboty-ai-livid.vercel.app
-- Deployed commit: bbb34df9d8ced2986f3e1c246a26c1804067e668 (branch p6-oryginal-kandydata), 2026-12-22
+- Deployed commit: 36fd5bd40abf45ad02eaa44c14cf56d1fc6ed6c1 (branch p6-oryginal-kandydata), 2026-12-22
 - Vercel project: doroboty-ai, Hobby plan, account romanwitalis-2437
 
 Share only this address. The addresses of single deployments ask for a Vercel login.
